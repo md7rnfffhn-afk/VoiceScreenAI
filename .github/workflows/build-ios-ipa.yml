@@ -10,7 +10,7 @@ on:
 jobs:
   build-ipa:
     name: Build VoiceScreenAI.ipa
-    runs-on: macos-15-intel
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository
@@ -19,10 +19,6 @@ jobs:
       - name: Select Xcode
         run: |
           ls -d /Applications/Xcode*.app || true
-          XCODE_APP=$(ls -d /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -n 1 || true)
-          if [ -n "$XCODE_APP" ]; then
-            sudo xcode-select -s "$XCODE_APP"
-          fi
           xcodebuild -version
 
       - name: Install XcodeGen
